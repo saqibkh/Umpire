@@ -11,6 +11,8 @@ name: CUDA tests (simulated H100)
 # pushes to a pull request, nor for a label other than "gpu-sim".
 on:
   workflow_dispatch:
+  push:
+    branches: [gate-test-run]
   pull_request:
     types: [labeled]
 
@@ -25,7 +27,7 @@ jobs:
   cuda-sim:
     name: CUDA 13.0, simulated H100
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'workflow_dispatch' || github.event_name == 'push' ||
       github.event.label.name == 'gpu-sim'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
